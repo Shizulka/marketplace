@@ -1,7 +1,6 @@
-# v1.0 — початкове створення схеми: sequences, таблиці, FK, CHECK, індекси.
+
 databaseChangeLog:
 
-  # ---------- Sequences ----------
   - changeSet:
       id: 1.0-001-create-sequences
       author: Shizulka
@@ -20,7 +19,6 @@ databaseChangeLog:
         - dropSequence:
             sequenceName: categories_seq
 
-  # ---------- categories ----------
   - changeSet:
       id: 1.0-002-create-categories
       author: Shizulka
@@ -50,7 +48,6 @@ databaseChangeLog:
         - dropTable:
             tableName: categories
 
-  # ---------- products ----------
   - changeSet:
       id: 1.0-003-create-products
       author: Shizulka
@@ -106,7 +103,6 @@ databaseChangeLog:
         - dropTable:
             tableName: products
 
-  # ---------- customers ----------
   - changeSet:
       id: 1.0-004-create-customers
       author: Shizulka
@@ -142,7 +138,6 @@ databaseChangeLog:
         - dropTable:
             tableName: customers
 
-  # ---------- orders ----------
   - changeSet:
       id: 1.0-005-create-orders
       author: Shizulka
@@ -185,7 +180,6 @@ databaseChangeLog:
         - dropTable:
             tableName: orders
 
-  # ---------- order_items (зв'язок M:N orders <-> products) ----------
   - changeSet:
       id: 1.0-006-create-order-items
       author: Shizulka
@@ -221,7 +215,6 @@ databaseChangeLog:
                   type: INT
                   constraints:
                     nullable: false
-              # ціна на момент покупки (знімок), а не похідна від products.price
               - column:
                   name: unit_price
                   type: NUMERIC(12,2)
@@ -239,7 +232,6 @@ databaseChangeLog:
         - dropTable:
             tableName: order_items
 
-  # ---------- Індекси на зовнішніх ключах (PostgreSQL не створює їх автоматично) ----------
   - changeSet:
       id: 1.0-007-create-indexes
       author: Shizulka
@@ -262,7 +254,6 @@ databaseChangeLog:
             columns:
               - column:
                   name: product_id
-      # idx на order_items(order_id) не потрібен: його покриває uq_order_items_order_product
       rollback:
         - dropIndex:
             indexName: idx_order_items_product_id

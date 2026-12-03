@@ -1,4 +1,4 @@
-# v1.3 — Natural ID для замовлення: order_number (унікальний бізнес-ідентифікатор).
+
 databaseChangeLog:
 
   - changeSet:
@@ -11,7 +11,6 @@ databaseChangeLog:
               - column:
                   name: order_number
                   type: VARCHAR(30)
-        # backfill для вже існуючих замовлень
         - sql:
             sql: >
               UPDATE orders

@@ -25,9 +25,6 @@ import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/**
- * Повний шлях Producer -> EmbeddedKafka -> @KafkaListener -> репозиторій (репозиторій — мок).
- */
 @SpringBootTest(
         classes = {KafkaAutoConfiguration.class, KafkaTopicConfig.class,
                 OrderProducer.class, OrderConsumer.class, OrderConsumerTest.Config.class},
@@ -91,7 +88,6 @@ class OrderConsumerTest {
         orderProducer.sendOrder(TestEvents.order(duplicateId)).get(10, TimeUnit.SECONDS);
         orderProducer.sendOrder(TestEvents.order(freshId)).get(10, TimeUnit.SECONDS);
 
-        // Коли збережено другу подію, перша (дублікат) гарантовано вже оброблена
         ArgumentCaptor<PlacedOrderEntity> captor = ArgumentCaptor.forClass(PlacedOrderEntity.class);
         verify(repository, timeout(15_000)).save(captor.capture());
         assertThat(captor.getValue().getOrderId()).isEqualTo(freshId);

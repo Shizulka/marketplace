@@ -56,7 +56,6 @@ public class OrderController {
         return ResponseEntity.ok(orderFacade.findById(id));
     }
 
-    /** Пошук за Natural ID (номер замовлення), без UUID. */
     @GetMapping("/by-number/{orderNumber}")
     public ResponseEntity<OrderDetails> findByOrderNumber(@PathVariable String orderNumber) {
         return ResponseEntity.ok(orderFacade.findByOrderNumber(orderNumber));

@@ -18,10 +18,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Лабораторна 4: тригер події order-placed.
- * Явне ім'я біна потрібне, бо в проєкті вже є presentation.controller.OrderController (/api/orders).
- */
 @RestController("orderEventController")
 @RequestMapping("/api/order-events")
 public class OrderController {
@@ -59,7 +55,6 @@ public class OrderController {
 
         orderProducer.sendOrder(event);
 
-        // 202: подію прийнято до відправки, споживач збереже замовлення асинхронно
         return ResponseEntity.accepted().body(Map.of("orderId", orderId));
     }
 }

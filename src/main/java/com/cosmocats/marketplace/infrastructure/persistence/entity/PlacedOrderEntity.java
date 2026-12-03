@@ -14,7 +14,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Замовлення, отримане з Kafka (подія order-placed). */
 @Entity
 @Table(name = "placed_orders")
 public class PlacedOrderEntity {

@@ -28,10 +28,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/**
- * Без @Transactional на тесті: перевіряє, що OrderFacade читає lazy-зв'язки (позиції, товари,
- * покупець) саме у власній транзакції, як це буде в REST-запиті з вимкненим open-in-view.
- */
 @SpringBootTest
 class OrderFacadeIntegrationTest extends AbstractPostgresTest {
 

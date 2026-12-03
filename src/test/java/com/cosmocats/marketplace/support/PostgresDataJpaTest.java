@@ -5,10 +5,7 @@ import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabas
 
 import java.lang.annotation.*;
 
-/**
- * Slice-тест: піднімається лише JPA-частина контексту (сутності, Spring Data репозиторії, Liquibase),
- * але на справжній PostgreSQL з Testcontainers, а не на вбудованій H2.
- */
+
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @Documented

@@ -39,6 +39,7 @@ dependencies {
 	implementation 'org.apache.avro:avro:1.11.4'
 	implementation 'io.confluent:kafka-avro-serializer:8.1.0'
 	testImplementation 'org.springframework.boot:spring-boot-starter-kafka-test'
+	implementation 'org.aspectj:aspectjweaver'
 }
 
 ext {

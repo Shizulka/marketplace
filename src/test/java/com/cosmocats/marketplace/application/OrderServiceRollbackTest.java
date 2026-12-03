@@ -18,7 +18,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Без @Transactional на тесті: перевіряємо, що саме @Transactional сервісу відкочує зміни. */
 @SpringBootTest
 class OrderServiceRollbackTest extends AbstractPostgresTest {
 

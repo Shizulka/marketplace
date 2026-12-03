@@ -67,8 +67,6 @@ class ProductServiceTest {
         });
     }
 
-    // CREATE
-
     @Test
     void createShouldSaveAndReturnProduct() {
         Product product = createProduct(null, "New product");
@@ -85,7 +83,6 @@ class ProductServiceTest {
         verify(productRepository).save(product);
     }
 
-    // FIND ALL / PAGINATION
 
     @Test
     void findAllShouldReturnFirstPage() {
@@ -196,7 +193,6 @@ class ProductServiceTest {
         verifyNoInteractions(productRepository);
     }
 
-    // FIND BY ID
 
     @Test
     void findByIdShouldReturnProductWhenFound() {
@@ -228,7 +224,6 @@ class ProductServiceTest {
         verify(productRepository).findById(id);
     }
 
-    // UPDATE
 
     @Test
     void updateShouldReturnUpdatedProductWhenFound() {
@@ -265,7 +260,6 @@ class ProductServiceTest {
         verify(productRepository).update(id, updatedProduct);
     }
 
-    // DELETE
 
     @Test
     void deleteShouldDeleteProductWhenFound() {

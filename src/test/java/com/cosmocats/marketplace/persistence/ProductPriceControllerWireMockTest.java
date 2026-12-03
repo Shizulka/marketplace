@@ -44,7 +44,6 @@ class ProductPriceControllerWireMockTest extends AbstractPostgresTest {
     @Autowired private CategoryJpaRepository categoryRepository;
     @Autowired private ProductJpaRepository productJpaRepository;
 
-    /** БД спільна для всіх тестів, тому прибираємо за собою. */
     @AfterEach
     void cleanUp() {
         productJpaRepository.deleteAll();

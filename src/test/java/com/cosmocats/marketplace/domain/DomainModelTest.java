@@ -12,7 +12,6 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-/** Прості unit-тести доменних моделей (без Spring і без БД). */
 class DomainModelTest {
 
     @Test

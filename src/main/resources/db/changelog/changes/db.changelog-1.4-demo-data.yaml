@@ -1,4 +1,4 @@
-# v1.4 — демо-дані (лише для context=demo): категорії, товари, один покупець.
+
 databaseChangeLog:
 
   - changeSet:

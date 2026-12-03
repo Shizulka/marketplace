@@ -1,4 +1,4 @@
-# v1.2 — унікальний email користувача + індекс за статусом замовлення.
+
 databaseChangeLog:
 
   - changeSet:

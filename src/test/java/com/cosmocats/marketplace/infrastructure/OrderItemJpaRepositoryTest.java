@@ -17,7 +17,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Звіт "найпопулярніші товари": JPQL + projection на справжньому PostgreSQL. */
 @PostgresDataJpaTest
 class OrderItemJpaRepositoryTest extends AbstractPostgresTest {
 
@@ -85,7 +84,6 @@ class OrderItemJpaRepositoryTest extends AbstractPostgresTest {
         List<ProductSalesProjection> report = repository.findTopSoldProducts(
                 OrderStatus.NEW, Instant.EPOCH, PageRequest.of(0, 10));
 
-        // без замовлення CC-B (NEW), але разом зі скасованим CC-C: Comet = 50
         assertEquals("Comet", report.get(0).getProductName());
         assertEquals(50L, report.get(0).getTotalQuantity());
     }

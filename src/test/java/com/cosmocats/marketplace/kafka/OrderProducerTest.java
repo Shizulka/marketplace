@@ -22,9 +22,6 @@ import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * Schema Registry у тесті підміняється in-memory реалізацією через схему "mock://".
- */
 @SpringBootTest(
         classes = {KafkaAutoConfiguration.class, KafkaTopicConfig.class, OrderProducer.class},
         properties = {

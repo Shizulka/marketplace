@@ -8,7 +8,6 @@ import org.springframework.kafka.config.TopicBuilder;
 @Configuration
 public class KafkaTopicConfig {
 
-    /** Єдина топіка, яку використовують і продюсер, і консумер. */
     public static final String ORDER_PLACED_TOPIC = "order-placed";
 
     @Bean

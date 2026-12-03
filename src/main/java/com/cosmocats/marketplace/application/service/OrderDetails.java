@@ -8,7 +8,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-/** Плоский знімок замовлення, зібраний усередині транзакції (відповідь REST без lazy-проксі). */
+
 public record OrderDetails(
         UUID id,
         String orderNumber,

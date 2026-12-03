@@ -17,6 +17,8 @@ tags:
     description: Orders and their statuses
   - name: Reports
     description: Reports for the Intergalactic Committee
+  - name: Order events
+    description: Kafka events (Lab 4)
 paths:
   /api/products:
     post:
@@ -678,6 +680,32 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ProblemDetail'
+  /api/order-events:
+    post:
+      tags:
+        - Order events
+      summary: Publish an order-placed event to Kafka
+      operationId: placeOrderEvent
+      description: Builds an Avro `order-placed` event and sends it to Kafka. The consumer stores the order in the `placed_orders` table asynchronously, so the response is 202 Accepted. The total is calculated on the server from unit prices and quantities.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlaceOrderRequest'
+      responses:
+        '202':
+          description: Event accepted for publishing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaceOrderResponse'
+        '400':
+          description: Validation failed
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
   /api/reports/top-products:
     get:
       tags:
@@ -981,6 +1009,52 @@ components:
           type: integer
           format: int64
           example: 6
+    PlaceOrderItem:
+      type: object
+      required:
+        - productId
+        - productName
+        - quantity
+        - unitPrice
+      properties:
+        productId:
+          type: string
+          format: uuid
+        productName:
+          type: string
+          example: Laser pointer
+        quantity:
+          type: integer
+          minimum: 1
+          example: 2
+        unitPrice:
+          type: number
+          minimum: 0.01
+          example: 10.50
+    PlaceOrderRequest:
+      type: object
+      required:
+        - items
+        - spaceCats
+      properties:
+        items:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/PlaceOrderItem'
+        spaceCats:
+          type: array
+          minItems: 1
+          description: Names of the space cats who placed the order
+          items:
+            type: string
+          example: [Murzik, Luna]
+    PlaceOrderResponse:
+      type: object
+      properties:
+        orderId:
+          type: string
+          format: uuid
     ProblemDetail:
       type: object
       description: RFC 9457 problem details. Returned for every error (400, 404, 409, 502); the server never answers with 500 for invalid client input.

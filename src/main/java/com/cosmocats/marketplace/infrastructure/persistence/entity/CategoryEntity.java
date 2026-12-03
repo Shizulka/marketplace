@@ -3,8 +3,7 @@ package com.cosmocats.marketplace.infrastructure.persistence.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "categories",
-        uniqueConstraints = @UniqueConstraint(name = "uq_categories_name", columnNames = "name"))
+@Table(name = "categories")
 public class CategoryEntity {
 
     @Id

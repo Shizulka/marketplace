@@ -14,10 +14,8 @@ import java.util.UUID;
 
 public interface ProductJpaRepository extends JpaRepository<ProductEntity, UUID> {
 
-    /** Named-метод + projection: WHERE category.id = ? ORDER BY price ASC, лише id/name/price. */
     List<ProductSummary> findByCategoryIdOrderByPriceAsc(Long categoryId);
 
-    /** Блокування рядка товару на час транзакції, щоб два замовлення не "продали" той самий залишок. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT p FROM ProductEntity p WHERE p.id = :id")
     Optional<ProductEntity> findByIdForUpdate(@Param("id") UUID id);

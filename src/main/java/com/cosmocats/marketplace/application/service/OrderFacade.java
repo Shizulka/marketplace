@@ -8,11 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Обгортка над {@link OrderService} для REST-шару: вся робота й мапінг у {@link OrderDetails}
- * відбуваються в одній транзакції, тому lazy-зв'язки (позиції, товари, покупець) читаються безпечно
- * (open-in-view вимкнено).
- */
+
 @Service
 @Transactional
 public class OrderFacade {

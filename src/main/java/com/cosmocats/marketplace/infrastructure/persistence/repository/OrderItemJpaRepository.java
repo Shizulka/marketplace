@@ -13,10 +13,6 @@ import java.util.List;
 
 public interface OrderItemJpaRepository extends JpaRepository<OrderItemEntity, Long> {
 
-    /**
-     * Звіт для Інтергалактичного комітету: найпопулярніші товари.
-     * JPQL (не native), WHERE (статус, дата), GROUP BY, ORDER BY; повертає projection.
-     */
     @Query("""
             SELECT p.id AS productId,
                    p.name AS productName,

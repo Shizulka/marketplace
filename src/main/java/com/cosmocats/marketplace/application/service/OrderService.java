@@ -40,10 +40,7 @@ public class OrderService {
         this.productRepository = productRepository;
     }
 
-    /**
-     * Створення замовлення — одна транзакція: перевірка залишків, списання зі складу
-     * та збереження позицій. Якщо хоч одна позиція не проходить, відкочується все.
-     */
+
     public OrderEntity create(UUID customerId, List<OrderLine> lines) {
         if (lines == null || lines.isEmpty()) {
             throw new IllegalArgumentException("Order must contain at least one item.");
@@ -85,7 +82,6 @@ public class OrderService {
                 .orElseThrow(() -> new OrderNotFoundException(id));
     }
 
-    /** Пошук за Natural ID замість surrogate UUID. */
     @Transactional(readOnly = true)
     public OrderEntity findByOrderNumber(String orderNumber) {
         return orderRepository.loadByOrderNumber(orderNumber)
@@ -122,8 +118,6 @@ public class OrderService {
         if (order.getStatus() == OrderStatus.SHIPPED || order.getStatus() == OrderStatus.DELIVERED) {
             throw new IllegalStateException("Shipped or delivered orders cannot be deleted.");
         }
-        // NEW/PAID orders reserve stock, so deleting them must release that reservation.
-        // CANCELLED orders have already restored stock and must not restore it twice.
         if (order.getStatus() != OrderStatus.CANCELLED) {
             for (OrderItemEntity item : order.getItems()) {
                 UUID productId = item.getProduct().getId();

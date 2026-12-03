@@ -20,7 +20,6 @@ public class SalesReportService {
         this.orderItemRepository = orderItemRepository;
     }
 
-    /** Найчастіше купувані товари (скасовані замовлення не враховуються). */
     public List<ProductSalesProjection> topProducts(int limit, Instant since) {
         Instant from = since != null ? since : Instant.EPOCH;
         return orderItemRepository.findTopSoldProducts(

@@ -8,9 +8,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "products",
-        uniqueConstraints = @UniqueConstraint(name = "uq_products_category_name",
-                columnNames = {"category_id", "name"}))
+@Table(name = "products")
 public class ProductEntity {
 
     @Id

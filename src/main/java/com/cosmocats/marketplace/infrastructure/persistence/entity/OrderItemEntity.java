@@ -5,9 +5,7 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "order_items",
-        uniqueConstraints = @UniqueConstraint(name = "uq_order_items_order_product",
-                columnNames = {"order_id", "product_id"}))
+@Table(name = "order_items")
 public class OrderItemEntity {
 
     @Id

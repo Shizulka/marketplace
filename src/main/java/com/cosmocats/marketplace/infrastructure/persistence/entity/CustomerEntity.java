@@ -7,8 +7,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "customers",
-        uniqueConstraints = @UniqueConstraint(name = "uq_customers_email", columnNames = "email"))
+@Table(name = "customers")
 public class CustomerEntity {
 
     @Id

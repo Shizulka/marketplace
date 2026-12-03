@@ -19,7 +19,7 @@ public class OrderEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    /** Natural ID: бізнес-ідентифікатор замовлення (незмінний, унікальний). */
+
     @NaturalId
     @Column(name = "order_number", nullable = false, updatable = false, length = 30)
     private String orderNumber;
@@ -52,7 +52,6 @@ public class OrderEntity {
         items.add(item);
     }
 
-    /** Загальна сума не зберігається в БД (похідне значення), а рахується з позицій. */
     public BigDecimal getTotalPrice() {
         return items.stream()
                 .map(i -> i.getUnitPrice().multiply(BigDecimal.valueOf(i.getQuantity())))

@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Реалізація доменного порту ProductRepository поверх Spring Data JPA. */
 @Repository
 @Transactional
 public class JpaProductRepository implements ProductRepository {

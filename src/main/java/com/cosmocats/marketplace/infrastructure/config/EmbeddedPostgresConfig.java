@@ -9,12 +9,6 @@ import javax.sql.DataSource;
 import java.io.IOException;
 import java.nio.file.Path;
 
-/**
- * Профіль "local" (активний за замовчуванням): додаток сам запускає вбудований PostgreSQL,
- * без Docker і без ручного створення бази. Дані зберігаються в каталозі .local-postgres,
- * тому між запусками не губляться. Liquibase застосовує міграції на цю ж базу.
- * Для справжнього сервера: --spring.profiles.active=prod + spring.datasource.* / DB_* змінні.
- */
 @Configuration
 @Profile("local")
 public class EmbeddedPostgresConfig {

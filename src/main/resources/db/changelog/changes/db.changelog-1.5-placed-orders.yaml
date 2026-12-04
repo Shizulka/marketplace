@@ -1,0 +1,64 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1.5-placed-orders
+      author: lab4
+      changes:
+        - createTable:
+            tableName: placed_orders
+            columns:
+              - column:
+                  name: order_id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: total_amount
+                  type: "numeric(14,2)"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: space_cats
+                  type: varchar(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: placed_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: placed_order_items
+            columns:
+              - column:
+                  name: order_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: product_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: product_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: unit_price
+                  type: "numeric(12,2)"
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: placed_order_items
+            baseColumnNames: order_id
+            referencedTableName: placed_orders
+            referencedColumnNames: order_id
+            constraintName: fk_placed_order_items_order
+            onDelete: CASCADE

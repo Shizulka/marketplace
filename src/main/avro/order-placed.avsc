@@ -1,0 +1,28 @@
+{
+  "type": "record",
+  "name": "OrderPlaced",
+  "namespace": "com.cosmocats.marketplace.kafka.avro",
+  "doc": "Подія: космічні котики оформили замовлення",
+  "fields": [
+    {"name": "orderId", "type": "string", "doc": "UUID замовлення"},
+    {
+      "name": "items",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "OrderLineItem",
+          "fields": [
+            {"name": "productId", "type": "string"},
+            {"name": "productName", "type": "string"},
+            {"name": "quantity", "type": "int"},
+            {"name": "unitPrice", "type": "string", "doc": "Десяткове число, напр. 10.50"}
+          ]
+        }
+      }
+    },
+    {"name": "totalAmount", "type": "string", "doc": "Загальна сума, напр. 26.00"},
+    {"name": "spaceCats", "type": {"type": "array", "items": "string"}, "doc": "Імена космічних котиків"},
+    {"name": "placedAt", "type": "long", "doc": "Epoch millis"}
+  ]
+}

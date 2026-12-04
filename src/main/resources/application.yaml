@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: marketplace
+
+feature:
+  cosmoCats:
+    enabled: true
+  kittyProducts:
+    enabled: false

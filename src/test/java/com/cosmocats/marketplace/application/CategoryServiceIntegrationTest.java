@@ -97,8 +97,6 @@ class CategoryServiceIntegrationTest extends AbstractPostgresTest {
         CategoryEntity category = categoryService.create("Busy", null);
         productRepository.saveAndFlush(
                 new ProductEntity("Item", "d", BigDecimal.TEN, category, 1));
-        // як у реальному запиті: нова сесія, у якій товар не завантажений у persistence context,
-        // тож порушення FK приходить саме від БД
         entityManager.flush();
         entityManager.clear();
 

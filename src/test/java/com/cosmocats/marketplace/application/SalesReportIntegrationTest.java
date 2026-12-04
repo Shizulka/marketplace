@@ -61,7 +61,6 @@ class SalesReportIntegrationTest extends AbstractPostgresTest {
         assertEquals("Yarn", report.get(0).getProductName());
         assertEquals(6L, report.get(0).getTotalQuantity());
         assertEquals(yarn.getId(), report.get(0).getProductId());
-        // Comet (5) і Milk (5): однакова кількість, сортування за назвою
         assertEquals("Comet", report.get(1).getProductName());
         assertEquals(5L, report.get(1).getTotalQuantity());
         assertEquals("Milk", report.get(2).getProductName());

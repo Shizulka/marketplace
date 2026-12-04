@@ -183,4 +183,16 @@ public class GlobalExceptionHandler {
         problem.setInstance(URI.create(request.getRequestURI()));
         return problem;
     }
+
+    @ExceptionHandler(FeatureNotAvailableException.class)
+    public ProblemDetail handleFeatureNotAvailable(
+            FeatureNotAvailableException exception, HttpServletRequest request) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.SERVICE_UNAVAILABLE, exception.getMessage());
+        problem.setType(URI.create(
+                "https://cosmo-cats.market/errors/feature-not-available"));
+        problem.setTitle("Feature not available");
+        problem.setInstance(URI.create(request.getRequestURI()));
+        return problem;
+    }
 }
